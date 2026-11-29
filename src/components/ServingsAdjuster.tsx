@@ -1,9 +1,12 @@
-//Feature 4: servings adjuster component (changes servings from 1 to 10)
 import React from "react";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { COLORS } from "../styles/theme";
 
-//props: servings (current number) and onServingsChange (function to update it)
+/**
+ * Feature 4: Servings Adjuster component.
+ * Lets the user increase or decrease servings between MIN (1) and MAX (10);
+ * disables and greys out the buttons when a limit is reached.
+ */
 export default function ServingsAdjuster({
   servings,
   onServingsChange,

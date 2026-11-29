@@ -1,4 +1,3 @@
-//Feature 3: interactive ingredient checklist component (tap an ingredient to tick/untick)
 import React, { useState } from "react";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { COLORS } from "../styles/theme";
@@ -6,7 +5,11 @@ import { COLORS } from "../styles/theme";
 //shape of one ingredient item
 type Ingredient = { name: string; amount: number; unit: string } | string;
 
-//props: ingredients list and scale (1 = original servings; changed in Step 11)
+/**
+ * Feature 3: Interactive Ingredient Checklist component.
+ * Renders each ingredient as a tappable row with a live "X of Y ingredients ready" counter
+ * and scales ingredient amounts using the `scale` prop from ServingsAdjuster.
+ */
 export default function IngredientChecklist({
   ingredients,
   scale = 1,
@@ -17,7 +20,10 @@ export default function IngredientChecklist({
   //state/var tracking which ingredients are ticked: { "pork ribs": true }
   const [checked, setChecked] = useState<{ [key: string]: boolean }>({});
 
-  //tick or untick one ingredient by its name
+  /**
+   * Toggles one ingredient between ticked (true) and unticked (false)
+   * while copying all previously ticked items with ...prev.
+   */
   function toggleItem(name: string) {
     setChecked((prev) => ({ ...prev, [name]: !prev[name] }));
   }
@@ -27,7 +33,10 @@ export default function IngredientChecklist({
     typeof item === "string" ? checked[item] : checked[item.name]
   ).length;
 
-  //format ingredient text and multiply amount by scale (rounded to 1 decimal place)
+  /**
+   * Formats one ingredient line and multiplies its amount by `scale`,
+   * rounding to 1 decimal place (e.g. 1.5 cups) for clean display.
+   */
   function getText(item: Ingredient) {
     if (typeof item === "string") return item;
     const amount = Math.round(item.amount * scale * 10) / 10;

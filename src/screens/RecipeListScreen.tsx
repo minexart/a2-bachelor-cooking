@@ -3,13 +3,19 @@ import { FlatList, Image, Pressable, StyleSheet, Text, TextInput, View } from "r
 import { categories } from "../data/recipes";
 import { COLORS } from "../styles/theme";
 
-//Recipe List screen: displays 3 recipe categories with live name search (Feature 1)
+/**
+ * Recipe List screen.
+ * Displays 3 labelled recipe categories with photos, prep time, and difficulty,
+ * plus Feature 1 (case-insensitive search by recipe name).
+ */
 export default function RecipeListScreen({ navigation }: any) {
   //state/var for the search box text
   const [searchText, setSearchText] = useState("");
 
-  //keep only recipes whose name matches searchText (not case sensitive),
-  //then hide categories that end up with 0 recipes
+  /**
+   * Filters recipes by name (case-insensitive) without modifying the original categories array.
+   * Uses ...category spread to replace only each category's recipes, then drops empty categories.
+   */
   const filteredCategories = categories
     .map((category) => ({
       ...category,

@@ -12,6 +12,11 @@ import { COLORS } from "./src/styles/theme";
 //create a stack navigator (pushes new screens on top and pops back)
 const Stack = createNativeStackNavigator();
 
+/**
+ * Root entry component for the Bachelor Cooking app.
+ * Sets up a React Navigation native stack with all 4 screens
+ * and shares one consistent header style across the app.
+ */
 export default function App() {
   return (
     //NavigationContainer manages the app's navigation state

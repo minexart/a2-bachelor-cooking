@@ -5,14 +5,21 @@ import { findRecipe } from "../data/recipes";
 import { COLORS } from "../styles/theme";
 import ServingsAdjuster from "../components/ServingsAdjuster";
 
-//Recipe Details screen: shows full recipe info, Servings Adjuster (Feature 4), and Ingredient Checklist (Feature 3)
+/**
+ * Recipe Details screen.
+ * Reads recipeId from navigation route params, handles missing/invalid IDs safely,
+ * and connects Feature 4 (ServingsAdjuster) to Feature 3 (IngredientChecklist) via scale.
+ */
 export default function RecipeDetailsScreen({ navigation, route }: any) {
-  //read the recipe id sent from the list screen
+  //read the recipe id sent from the list screen or Surprise Me
   const recipeId = route.params?.recipeId;
   //look up the full recipe - undefined if the id is missing or wrong
   const recipe = findRecipe(recipeId);
 
-  //state/var for chosen servings - starts at the recipe's own servings
+  /**
+   * Chosen servings state (defaults to the recipe's own servings).
+   * Must stay above the early `if (!recipe)` return so React hooks run in the same order every render.
+   */
   const [servings, setServings] = useState(recipe ? recipe.servings : 1);
 
   //missing or invalid data: show a clear message instead of crashing

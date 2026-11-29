@@ -1,7 +1,10 @@
-//array of categories - each category has an id, name, and list of recipes
-//each ingredient separates amount (number) and unit (text) so servings can be scaled
-//images are stored locally in assets/images and loaded with require()
-//recipes adapted from RecipeTin Eats, MAGGI Malaysia, Delightful Plate, Curious Cuisiniere, Sift & Simmer and What To Cook Today
+/**
+ * Recipe data grouped into 3 categories with 2 recipes each (6 total).
+ * - Ingredient amounts (number) and units (text) are stored separately so Feature 4 can scale them.
+ * - Images are bundled locally in assets/images/ and loaded with require().
+ * - Recipes adapted in our own words from RecipeTin Eats, MAGGI Malaysia,
+ *   Delightful Plate, Curious Cuisiniere, Sift & Simmer, and What To Cook Today.
+ */
 export const categories = [
   {
     id: "c1",
@@ -186,10 +189,16 @@ export const categories = [
   },
 ];
 
-//flatten all 3 categories into one list of 6 recipes (used by Surprise Me and findRecipe)
+/**
+ * Flat array of all 6 recipes across all categories.
+ * Used by Feature 2 (Surprise Me) and findRecipe().
+ */
 export const allRecipes = categories.flatMap((category) => category.recipes);
 
-//find one recipe by its id - returns undefined if the id does not exist
+/**
+ * Looks up a single recipe by its unique id.
+ * Returns undefined when the id is missing or invalid so the details screen can show a safe fallback.
+ */
 export function findRecipe(id: string) {
     return allRecipes.find((recipe) => recipe.id == id);
 }

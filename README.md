@@ -8,6 +8,8 @@ A simple mobile recipe app built with **React Native**, **Expo**, and **React Na
 3. **Recipe Details Screen** (`src/screens/RecipeDetailsScreen.tsx`) — Shows full recipe photo, quick facts, servings adjuster, interactive ingredient checklist, step-by-step instructions, and a fallback message for missing/invalid recipe IDs.
 4. **About Us Screen** (`src/screens/AboutScreen.tsx`) — App description, feature overview card, and Back to Home navigation.
 
+
+
 ## New Features (Features 1–4)
 - **Feature 1: Search** — Filter recipes by name (case-insensitive) in `RecipeListScreen.tsx`, hiding empty categories and showing a clear message when nothing matches.
 - **Feature 2: Surprise Me** — Pick a random recipe from `allRecipes` on `HomeScreen.tsx` and jump straight to its details.
