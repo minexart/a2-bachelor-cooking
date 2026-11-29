@@ -1,6 +1,6 @@
 # Bachelor Cooking Recipes
 
-A beginner-friendly mobile recipe app built with **React Native**, **Expo**, and **React Navigation** for students and young adults cooking on their own.
+A simple mobile recipe app built with **React Native**, **Expo**, and **React Navigation** for students and young adults cooking on their own.
 
 ## Screens
 1. **Home Screen** (`src/screens/HomeScreen.tsx`) — App title, welcome message, navigation to Recipe List and About Us, plus Surprise Me.
