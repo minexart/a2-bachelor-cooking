@@ -1,3 +1,4 @@
+//Feature 4: servings adjuster component (changes servings from 1 to 10)
 import React from "react";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { COLORS } from "../styles/theme";

@@ -1,3 +1,4 @@
+//shared colour palette so every screen and component looks consistent
 export const COLORS = {
   primary: "#E8743B",    //warm orange - buttons and header
   dark: "#2D2A26",       //headings

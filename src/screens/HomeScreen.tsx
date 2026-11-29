@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import { allRecipes } from "../data/recipes";
 import { COLORS } from "../styles/theme";
 
+//Home screen: welcome page with buttons to Recipe List, About Us, and Surprise Me (Feature 2)
 export default function HomeScreen({ navigation }: any) {
   //pick a random recipe and open its details
   function surpriseMe() {

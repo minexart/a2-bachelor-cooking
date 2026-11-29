@@ -2,9 +2,11 @@ import React from "react";
 import { Pressable, View, Text, ScrollView, StyleSheet } from "react-native";
 import { COLORS } from "../styles/theme";
 
+//About Us screen: explains the app and provides a button back to Home
 export default function AboutScreen({ navigation }: any) {
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+      {/* app name and description */}
       <Text style={styles.title}>Bachelor Cooking Recipes</Text>
       <Text style={styles.text}>
         Bachelor Cooking is a simple recipe app for students and young adults
@@ -12,22 +14,25 @@ export default function AboutScreen({ navigation }: any) {
         ingredients, shows how long it takes and how hard it is, and explains
         each step clearly.
       </Text>
+
+      {/* summary card of main features */}
       <View style={styles.card}>
         <Text style={styles.cardTitle}>What can you do ?</Text>
         <Text style={styles.text}>• Browse recipes by category</Text>
         <Text style={styles.text}>• Search for a recipe by name</Text>
         <Text style={styles.text}>• Get a random recipe with Surprise Me</Text>
         <Text style={styles.text}>• Tick off ingredients and change the servings</Text>
-
       </View>
 
-        <Pressable style={styles.button} onPress={() => navigation.navigate("Home")}>
-          <Text style={styles.buttonText}>Back to Home</Text>
-        </Pressable>
-
+      {/* Back button - returns to Home */}
+      <Pressable style={styles.button} onPress={() => navigation.navigate("Home")}>
+        <Text style={styles.buttonText}>Back to Home</Text>
+      </Pressable>
     </ScrollView>
   );
 }
+
+//external styling
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: COLORS.background },
   content: { padding: 25 },

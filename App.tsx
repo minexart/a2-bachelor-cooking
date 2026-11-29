@@ -2,17 +2,21 @@ import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import React from "react";
 
+//import all 4 screens and shared theme colours
 import AboutScreen from "./src/screens/AboutScreen";
 import HomeScreen from "./src/screens/HomeScreen";
 import RecipeDetailsScreen from "./src/screens/RecipeDetailsScreen";
 import RecipeListScreen from "./src/screens/RecipeListScreen";
 import { COLORS } from "./src/styles/theme";
 
+//create a stack navigator (pushes new screens on top and pops back)
 const Stack = createNativeStackNavigator();
 
 export default function App() {
   return (
+    //NavigationContainer manages the app's navigation state
     <NavigationContainer>
+      {/* Stack.Navigator holds all 4 screens; screenOptions applies one consistent header style */}
       <Stack.Navigator
         initialRouteName="Home"
         screenOptions={{

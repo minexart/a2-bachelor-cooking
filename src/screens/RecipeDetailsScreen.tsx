@@ -5,6 +5,7 @@ import { findRecipe } from "../data/recipes";
 import { COLORS } from "../styles/theme";
 import ServingsAdjuster from "../components/ServingsAdjuster";
 
+//Recipe Details screen: shows full recipe info, Servings Adjuster (Feature 4), and Ingredient Checklist (Feature 3)
 export default function RecipeDetailsScreen({ navigation, route }: any) {
   //read the recipe id sent from the list screen
   const recipeId = route.params?.recipeId;
@@ -26,6 +27,7 @@ export default function RecipeDetailsScreen({ navigation, route }: any) {
     );
   }
 
+  //calculate multiplier from the original servings, e.g. 4 / 2 = 2
   const scale = servings / recipe.servings;
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
@@ -38,8 +40,11 @@ export default function RecipeDetailsScreen({ navigation, route }: any) {
         <Text style={styles.infoBox}>📊 {recipe.difficulty || "Not available"}</Text>
         <Text style={styles.infoBox}>🍽 {recipe.servings || "?"} servings</Text>
       </View>
+
+      {/* Feature 4: adjust servings between 1 and 10 */}
       <ServingsAdjuster servings={servings} onServingsChange={setServings} />
 
+      {/* Feature 3: interactive ingredient checklist scaled by servings */}
       <Text style={styles.sectionTitle}>Ingredients</Text>
       {recipe.ingredients.length === 0 ? (
         <Text style={styles.missing}>No ingredients listed.</Text>
@@ -47,6 +52,7 @@ export default function RecipeDetailsScreen({ navigation, route }: any) {
         <IngredientChecklist ingredients={recipe.ingredients} scale={scale} />
       )}
 
+      {/* numbered cooking steps */}
       <Text style={styles.sectionTitle}>Instructions</Text>
       {recipe.steps.map((step, index) => (
         <Text key={index} style={styles.listItem}>

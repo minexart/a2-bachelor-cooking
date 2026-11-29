@@ -3,6 +3,7 @@ import { FlatList, Image, Pressable, StyleSheet, Text, TextInput, View } from "r
 import { categories } from "../data/recipes";
 import { COLORS } from "../styles/theme";
 
+//Recipe List screen: displays 3 recipe categories with live name search (Feature 1)
 export default function RecipeListScreen({ navigation }: any) {
   //state/var for the search box text
   const [searchText, setSearchText] = useState("");
@@ -52,6 +53,7 @@ export default function RecipeListScreen({ navigation }: any) {
                   styles.recipeCard,
                   pressed && styles.cardPressed,
                 ]}
+                //send the tapped recipe id as a route parameter to RecipeDetails
                 onPress={() =>
                   navigation.navigate("RecipeDetails", { recipeId: recipe.id })
                 }

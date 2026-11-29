@@ -1,3 +1,4 @@
+//Feature 3: interactive ingredient checklist component (tap an ingredient to tick/untick)
 import React, { useState } from "react";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { COLORS } from "../styles/theme";
