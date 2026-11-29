@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { FlatList, Image, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
-import { categories } from "@/data/recipes";
-import { COLORS } from "@/styles/theme";
+import { categories } from "../data/recipes";
+import { COLORS } from "../styles/theme";
 
 export default function RecipeListScreen({ navigation }: any) {
   //state/var for the search box text

@@ -2,10 +2,10 @@ import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import React from "react";
 
-import AboutScreen from "@/screens/AboutScreen";
-import HomeScreen from "@/screens/HomeScreen";
-import RecipeDetailsScreen from "@/screens/RecipeDetailsScreen";
-import RecipeListScreen from "@/screens/RecipeListScreen";
+import AboutScreen from "./src/screens/AboutScreen";
+import HomeScreen from "./src/screens/HomeScreen";
+import RecipeDetailsScreen from "./src/screens/RecipeDetailsScreen";
+import RecipeListScreen from "./src/screens/RecipeListScreen";
 import { COLORS } from "./src/styles/theme";
 
 const Stack = createNativeStackNavigator();

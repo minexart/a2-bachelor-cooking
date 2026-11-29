@@ -1,14 +1,18 @@
-import React from "react";
+import React, { useState } from "react";
 import { Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import IngredientChecklist from "../components/IngredientChecklist";
 import { findRecipe } from "../data/recipes";
 import { COLORS } from "../styles/theme";
+import ServingsAdjuster from "../components/ServingsAdjuster";
 
 export default function RecipeDetailsScreen({ navigation, route }: any) {
   //read the recipe id sent from the list screen
   const recipeId = route.params?.recipeId;
   //look up the full recipe - undefined if the id is missing or wrong
   const recipe = findRecipe(recipeId);
+
+  //state/var for chosen servings - starts at the recipe's own servings
+  const [servings, setServings] = useState(recipe ? recipe.servings : 1);
 
   //missing or invalid data: show a clear message instead of crashing
   if (!recipe) {
@@ -22,6 +26,7 @@ export default function RecipeDetailsScreen({ navigation, route }: any) {
     );
   }
 
+  const scale = servings / recipe.servings;
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       <Image source={recipe.image} style={styles.image} />
@@ -33,12 +38,13 @@ export default function RecipeDetailsScreen({ navigation, route }: any) {
         <Text style={styles.infoBox}>📊 {recipe.difficulty || "Not available"}</Text>
         <Text style={styles.infoBox}>🍽 {recipe.servings || "?"} servings</Text>
       </View>
+      <ServingsAdjuster servings={servings} onServingsChange={setServings} />
 
       <Text style={styles.sectionTitle}>Ingredients</Text>
       {recipe.ingredients.length === 0 ? (
         <Text style={styles.missing}>No ingredients listed.</Text>
       ) : (
-        <IngredientChecklist ingredients={recipe.ingredients} scale={1} />
+        <IngredientChecklist ingredients={recipe.ingredients} scale={scale} />
       )}
 
       <Text style={styles.sectionTitle}>Instructions</Text>
