@@ -1,4 +1,4 @@
-# Bachelor Cooking Recipes (DIT2163N Assignment 2)
+# Bachelor Cooking Recipes
 
 A beginner-friendly mobile recipe app built with **React Native**, **Expo**, and **React Navigation** for students and young adults cooking on their own.
 
